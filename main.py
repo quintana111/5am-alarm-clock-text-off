@@ -5,7 +5,10 @@ ENTRY = "I am the only one in this house who kept their New Year's resolution, a
 
 def main():
     if len(sys.argv) > 2 and sys.argv[2]:
-        out_path = os.path.join(sys.argv[2], "entry.txt")
+        if sys.argv[2].endswith(".txt"):
+            out_path = sys.argv[2]
+        else:
+            out_path = os.path.join(sys.argv[2], "entry.txt")
     elif os.environ.get("MAKEFUN_OUTPUT_DIR"):
         out_path = os.path.join(os.environ["MAKEFUN_OUTPUT_DIR"], "entry.txt")
     elif os.environ.get("OUTPUT_PATH"):
