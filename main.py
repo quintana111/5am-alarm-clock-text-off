@@ -18,8 +18,9 @@ def main():
     parent = os.path.dirname(out_path)
     if parent:
         os.makedirs(parent, exist_ok=True)
+    text = ENTRY.rstrip() + ("" if ENTRY.rstrip().endswith(".") else ".")
     with open(out_path, "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+        f.write(text)
 
 if __name__ == "__main__":
     main()
